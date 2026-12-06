@@ -16,7 +16,7 @@ In August 2025, the pricing model of the hat sale section was changed company-wi
 
 Sales performance data across all stores was analyzed to determine whether this change had an impact on revenue. SQL was used for data gathering, Tableau for visualization and analysis, and Excel for regression modeling. 
 
-The analysis identified a significant decline in sale hat section revenue following the change and found the primary driver to be the removal of the BOGO pricing model, which reduced the number of multi-hat purchases that were fueling sales.
+The analysis identified a significant decline in sale-hat section revenue following the change and found the primary driver to be the removal of the BOGO pricing model, which reduced the number of multi-hat purchases that were driving sales.
 
 Insights and recommendations were compiled into a report and presented to leadership, influencing a revision of the pricing model company-wide. Performance monitoring was put in place and showed a sustained 39% increase in monthly revenue. This success led to the model being permanently adopted.
 
@@ -43,10 +43,10 @@ Insights and recommendations were compiled into a report and presented to leader
 ## SQL Queries Used
 
 
-### Gathering Data on Sale Hats Only
+### Gathering Data on Sale-Hats Only
 
 ```SQL
--- This query filtered all item-level transaction data to sale hats only, and was also used to create the ‘ClearanceSales’ table.
+-- This query filtered all item-level transaction data to sale-hats only, and was also used to create the ‘ClearanceSales’ table.
 
 
 -- Field names were cleaned to consistent formatting.
@@ -90,8 +90,8 @@ Categories AS (
 
 
 /*
-We found that our dataset's ‘discount’ field often shows $0 for items that are real sale hat transactions,
-making the field unreliable to filter for sale hats. Due to this limitation, we had to find another way to isolate sale hat data.
+We found that our dataset's ‘discount’ field often shows $0 for items that are real sale-hat transactions,
+making the field unreliable to filter for sale-hats. Due to this limitation, we had to find another way to isolate sale-hat data.
 The solution was to filter our results to only show data where the total sales at each quantity sold could only be at or lower
 than the sale section price point ("Net_Sales < (Quantity * 30)").
 */
@@ -241,7 +241,7 @@ ORDER BY
 
 /*
 The purpose of this query was to gather the variables needed for our regression model to determine whether
-sale hat section revenue meaningfully declined after the pricing model change in August while keeping seasonality constant.
+sale-hat section revenue meaningfully declined after the pricing model change in August while keeping seasonality constant.
 */
 
 SELECT
@@ -320,10 +320,10 @@ ORDER BY
 
 
 
-### Tickets With 2+ Sale Hats 
+### Tickets With 2+ Sale-Hats 
 ```SQL
 /*
-First, we isolated transactions containing 2 or more sale hats by filtering our sale hat sales dataset
+First, we isolated transactions containing 2 or more sale-hats by filtering our sale-hat sales dataset
 to only show rows of sales that occurred when the quantity of the ticket is two or more.
 */
 WITH TwoPlusHatTickets AS (
@@ -343,7 +343,7 @@ WITH TwoPlusHatTickets AS (
 ),
 
 
--- Next, we gathered the total number of tickets containing 2+ sale hats per store and day.
+-- Next, we gathered the total number of tickets containing 2+ sale-hats per store and day.
 Total2PlusTickets AS (
     SELECT
         Location,
@@ -357,7 +357,7 @@ Total2PlusTickets AS (
 )
 
 
--- Our final output shows the total number of tickets with 2+ sale hats per store and day.
+-- Our final output shows the total number of tickets with 2+ sale-hats per store and day.
 SELECT
     Date,
     Location,
@@ -379,7 +379,7 @@ ORDER BY
 
 ### Multi-Quantity Vs Single-Quantity Sale Item Revenue Per Store & Day 
 ```SQL
--- Querying our dataset of just sale hats, we first totaled sales and quantity sold of each ticket, location, and day.
+-- Querying our dataset of just sale-hats, we first totaled sales and quantity sold of each ticket, location, and day.
 WITH TicketsCombined AS (
     SELECT
         Location,
@@ -394,7 +394,7 @@ WITH TicketsCombined AS (
         Date
 ),
 
--- Case statements were used to gather total revenue of sale hats when only 1 hat was sold as well as when 2 or more hats were sold.
+-- Case statements were used to gather total revenue of sale-hats when only 1 hat was sold as well as when 2 or more hats were sold.
 QtyCase AS (
     SELECT  
         Date,
