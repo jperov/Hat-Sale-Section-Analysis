@@ -1,7 +1,7 @@
 # Regression Setup & Execution
 
 ## Purpose
-Our main goal was to determine if there was a statistically significant decrease in company-wide sale hat revenue in the period following the pricing change. Regression is a statistical technique used to determine how much an outcome variable changes as a result of changes in one or more input variables. In our case, we wanted to find out how much the pricing change affected sale hat revenue while controlling for seasonality and time trends to determine if there truly was a statistical decrease in revenue after the change occurred.
+Our main goal was to determine if there was a statistically significant decrease in company-wide sale-hat revenue in the period following the pricing change. Regression is a statistical technique used to determine how much an outcome variable changes as a result of changes in one or more input variables. In our case, we wanted to find out how much the pricing change affected sale-hat revenue while controlling for seasonality and time trends to determine if there truly was a statistical decrease in revenue after the change occurred.
 
 <br>
 
@@ -19,11 +19,11 @@ Our main goal was to determine if there was a statistically significant decrease
 
     1. **Date:**  Each day from January 2024 through 2025.
 
-    2. **Net sales:**  Total sale hat section revenue on that day.
+    2. **Net sales:**  Total sale-hat section revenue on that day.
 
     3. **Time index:** Counted the number of passing days starting from 1 on January 1st 2024 counting through 2025. This variable was used in our regression to control for how much sales naturally increase or decrease per day over time independent of monthly seasonality and the pricing change. 
 
-    4. **After period:** This field is used to identify sales that occurred in the days following the sale hat pricing change. Days prior to the change are represented with a 0 and days post change are represented with a 1. This allows our regression model to understand which days came after the change, and correctly attribute a difference in daily sales to the change itself rather than seasonality and trends over time.
+    4. **After period:** This field is used to identify sales that occurred in the days following the sale-hat pricing change. Days prior to the change are represented with a 0 and days post change are represented with a 1. This allows our regression model to understand which days came after the change, and correctly attribute a difference in daily sales to the change itself rather than seasonality and trends over time.
 
     5. **Month names (Jan - Dec):** Using a similar principle as the after period field, we made fields for each month of the year and assigned a 1 to sales values that occurred on days in that month in both 2024 and 2025, and a 0 to days that didn't occur in that month. These fields were created so our model could control for recurring monthly seasonality in sales. This means our 'after period' coefficient was not impacted by the usual increase in sales seen in November and December. March was omitted from our month fields to serve as a baseline under normal conditions.
 
@@ -99,4 +99,4 @@ The results of our test indicated positive autocorrelation **0.86** which means 
 We then repeated the Durbin-Watson test on our new regression results to determine if autocorrelation still exists. This time, our resulting Durbin-Watson statistic was **1.63** which is within the threshold for no autocorrelation, meaning we can use our results.
 
 
-This was the series of steps taken to arrive at our conclusion of average daily sales in the sale hat section decreasing by **$1074** following the sale hat pricing change, providing further evidence that the shift to flat-priced sections drove the decline in revenue.
+This was the series of steps taken to arrive at our conclusion of average daily sales in the sale-hat section decreasing by **$1074** following the sale-hat pricing change, providing further evidence that the shift to flat-priced sections drove the decline in revenue.
