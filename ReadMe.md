@@ -372,7 +372,6 @@ ORDER BY
 **Example Output:**
 
 <img src="images/Example_Data_Multi_Item_Purchases_Tickets.PNG" width="270" height="270" />
-
 <br>
 <br>
 
