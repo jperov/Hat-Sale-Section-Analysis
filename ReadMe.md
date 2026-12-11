@@ -281,45 +281,6 @@ ORDER BY Date;
 <br>
 
 
-### Average Monthly Hat Sale Section Revenue 
-```SQL
---This query was used to gather the average sales per month pre-pricing-change (Before 8/25) to later use in our annual sales projection.
-
-WITH Base AS (
-    SELECT
-        DATE_TRUNC(Date, MONTH) AS Date,
-        SUM(Net_Sales) AS Net_Sales
-    FROM
-        `Portfolio_Data.ClearanceSales`
-    WHERE
-        Date < '2025-08-01'
-        AND LOWER(Location) NOT LIKE '%store c%' -- Omits outlier store 
-    GROUP BY
-        DATE_TRUNC(Date, MONTH)
-)
-
-
-SELECT
-    EXTRACT(MONTH FROM Date) AS MonthNum,
-    ROUND(AVG(Net_Sales), 2) AS AvgSales
-FROM
-    Base
-GROUP BY
-    EXTRACT(MONTH FROM Date)
-ORDER BY
-    MonthNum;
-```
-
-
-**Example Output:**
-
-<img src="images/Example_Data_Avg_Sale_Section_Rrevenue_Per_Month.PNG" width="180" height="180" />
-
-<br>
-<br>
-
-
-
 ### Tickets With 2+ Sale-Hats 
 ```SQL
 /*
@@ -371,7 +332,7 @@ ORDER BY
 
 **Example Output:**
 
-<img src="images/Example_Data_Multi_Item_Purchases_Tickets.PNG" width="270" height="270" />
+<img src="images/Example_Data_Multi_Item_Purchases_Tickets.jpg" width="270" height="270" />
 <br>
 <br>
 
