@@ -18,7 +18,7 @@ Sales performance data across all stores was analyzed to determine whether this 
 
 The analysis identified a significant decline in sale-hat section revenue following the change and found the primary driver to be the removal of the BOGO pricing model, which reduced the number of multi-hat purchases that were driving sales.
 
-Insights and recommendations were compiled into a report and presented to leadership, influencing a revision of the pricing model company-wide. Performance monitoring was put in place and showed a sustained 39% increase in monthly revenue. This success led to the model being permanently adopted.
+Insights and recommendations were compiled into a report and presented to leadership, influencing a revision of the pricing model company-wide. Performance monitoring was put in place and showed a sustained 37% increase in average weekly revenue. This success led to the model being permanently adopted.
 
 <br>
 
@@ -343,12 +343,12 @@ WITH TwoPlusHatTickets AS (
 ),
 
 
--- Next, we gathered the total number of tickets containing 2+ sale-hats per store and day.
+-- Next, we gathered the total number of tickets containing 2+ sale-hats (`Multi-Hat_Tickets`) per store and day.
 Total2PlusTickets AS (
     SELECT
         Location,
         Date,
-        COUNT(DISTINCT Ticket_Id) AS Days2PlusHatTickets
+        COUNT(DISTINCT Ticket_Id) AS `Multi-Hat_Tickets`
     FROM
         TwoPlusHatTickets
     GROUP BY
@@ -361,7 +361,7 @@ Total2PlusTickets AS (
 SELECT
     Date,
     Location,
-    Days2PlusHatTickets,
+    `Multi-Hat_Tickets`,
 FROM
     Total2PlusTickets
 ORDER BY
