@@ -194,7 +194,7 @@ SELECT
 FROM
     Categories
 WHERE
-    Net_Sales >= (Quantity * 30)
+    Net_Sales >= (Quantity * 20.99)
     OR (
         Product_Name IN (
             'Special_Product1', 'Special_Product2', 'Special_Product3')
